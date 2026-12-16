@@ -1,0 +1,71 @@
+{
+  "100": {
+    "id": "current_jfm_cp2_k4_fvm_Le1_10_100_20261028",
+    "D_T_l": 0.01,
+    "D_l": 0.0001,
+    "D_s": 1e-08,
+    "Le": 100,
+    "k_p": 0.001,
+    "epsilon": 0.02,
+    "width": 0.04,
+    "W0": 0.005,
+    "DG": 0.005,
+    "latent": 2.5,
+    "cp_l": 1.0,
+    "cp_s": 2.0,
+    "mm": -10.0,
+    "Ceq": 0.03,
+    "Tm": 0.0,
+    "DTREF": 1.0,
+    "a0": 1.0,
+    "s0": 0.3,
+    "initial_temperature": -0.1,
+    "wall_temperature": 0.0,
+    "final_time": 10.0,
+    "ny": 8,
+    "AT": false,
+    "phase_feedback": "Existing g_entropy.collide_g_liquidus uses C_liquid=Ceq*S/q",
+    "phase_equation": "psi_t=DG psi_xx+DG/(2 epsilon^2)*(psi-psi^3-(T-Tm-mm*Ceq*S/q)/DTREF*(1-psi^2))",
+    "thermal_equation": "cp(psi)*T_t=div(k(psi)*grad(T))+latent/2*psi_t; cp and k linear in solid fraction",
+    "salt_equation": "S_t=div(DL*(fl+delta)*grad(S/(fl+delta)))",
+    "boundaries": "G/H closed x faces and periodic y; T x-left fixed wall_temperature, x-right insulated, periodic y",
+    "clocks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "velocity": "exact u=0; F not advanced",
+    "fresh": true,
+    "reason": "Recomputed with rounded parameters, retaining the solver implementation and acceptance thresholds.",
+    "thresholds": {
+      "reference_space_relative": 0.01,
+      "reference_time_relative": 0.005,
+      "reference_front_absolute": 0.0001,
+      "LBM_field_relative": 0.05,
+      "LBM_front_absolute": 0.002,
+      "mass_relative": 1e-08,
+      "heat_absolute": 1e-08,
+      "flux_ledger_absolute": 1e-08,
+      "minimum_motion": 0.00390625
+    },
+    "no_claims": [
+      "general second-order CE theorem",
+      "AFiD saline equivalence",
+      "2D/free-flow verification",
+      "arbitrary thermal gauge"
+    ],
+    "scalar_collision": "existing G/T/H entropy; pressure F inactive",
+    "initialization": "G: existing reset_g_ce with analytic initial tanh gradient; T: existing positive Temperature initializer; H: existing hc_initialize",
+    "gauges": {
+      "G": 2.0,
+      "T": 1.0
+    },
+    "coupling": "G entropy -> phase increment and old normal AT -> new G local gradient -> T latent source / entropy / stream -> H entropy / tau-adapted AT / stream",
+    "scope": "Current JFM entropy G/T/H; one-dimensional no flow, old cp2/k4 benchmark",
+    "k_l": 0.01,
+    "k_s": 0.04,
+    "D_T_s": 0.02,
+    "jfm_delta": 1e-06
+  }
+}

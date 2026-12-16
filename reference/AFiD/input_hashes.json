@@ -1,0 +1,19 @@
+{
+  "afid_ddc_solidification_T080_Tm120_Le10_20261129/Le10/afid/completed_remote_delivery/reference/executed_parameter_evidence/bou.in": "d2b63563c9172d87bc889be9ef20da578e2fb1d69f7590ec2842347843846858",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le1/afid/completed_remote_delivery/reference/executed_parameter_evidence/bou.in": "71b0fe80dd20a2d9d5fd65959cc1a730163414dd2991f914fac0abf0ff9598f0",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le100/afid/completed_remote_delivery/reference/executed_parameter_evidence/bou.in": "1a443872bde325f6e6aa04396e381b825126fd828587a3066849d77456c2b7f9",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le1000/afid/completed_remote_delivery/reference/executed_parameter_evidence/bou.in": "e4f2f1f57599ee83e2958d41a027ad2b197e68684b3f482c7a6c4828f4b00b59",
+  "AFiD_LBM_All_Comparisons_Archive_20261009/02_four_stage_flow/raw_extracted/AFiD_FourStage_Entropy_20261007/07_melting_N512_native_epsilon_20261008/native/Melting_N512/bou.in": "f48fc9735e090e0057a190dc2755e23f122175f9582ea3c24a5711bc4a10ab67",
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le1/afid/delivery/reference/executed_parameter_evidence/bou.in": "71b0fe80dd20a2d9d5fd65959cc1a730163414dd2991f914fac0abf0ff9598f0",
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le10/afid/delivery/reference/executed_parameter_evidence/bou.in": "d2b63563c9172d87bc889be9ef20da578e2fb1d69f7590ec2842347843846858",
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le100/afid/delivery/reference/executed_parameter_evidence/bou.in": "1a443872bde325f6e6aa04396e381b825126fd828587a3066849d77456c2b7f9",
+  "multicomponent_large_displacement_20261119/reference/native/melting/full/bou.in": "bb288661dd038d494eec86ba627180bb178bfc659c941a82815e917e8a2f376a",
+  "multicomponent_large_displacement_20261119/reference/native/melting/full/pfparam.in": "33a53d3f4b8d071c123f86a37f31357143412cc4a1ab75853edd3afe0a029c1f",
+  "multicomponent_large_displacement_20261119/reference/native/solidification/full/bou.in": "a74a26413ddc049be912417fcae4d69d81e60e49f4d22f63070371f379a40ae7",
+  "multicomponent_large_displacement_20261119/reference/native/solidification/full/pfparam.in": "33a53d3f4b8d071c123f86a37f31357143412cc4a1ab75853edd3afe0a029c1f",
+  "paper_ready_archive_20261029/supplementary/AFiD_Le1000_1024/reference/reference/executed_parameter_evidence/bou.in": "e4f2f1f57599ee83e2958d41a027ad2b197e68684b3f482c7a6c4828f4b00b59",
+  "pure_liquid_ddc_Le1000_20261029/Le1000/reference/bou.in": "2477115c92035c6cee3eec63ebc4d900436d0b216e5fe2c848155e09492c2d0e",
+  "pure_liquid_ddc_threeLe_20261028/Le1/reference/bou.in": "e1e3c02ec54a02443dfa21f02374c9ef44c61bdcacfb36d0719b797822b0b0a4",
+  "pure_liquid_ddc_threeLe_20261028/Le10/reference/bou.in": "e7d099a9967b3311675afccb83e5a9f861b7770cad2f5eba2218accd6cf63511",
+  "pure_liquid_ddc_threeLe_20261028/Le100/reference/bou.in": "17709ef2a177af0fffc4b37e2b301d3a375e508bec88cab52fde10e7d4beacb1"
+}

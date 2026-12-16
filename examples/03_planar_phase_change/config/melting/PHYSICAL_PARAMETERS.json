@@ -1,0 +1,273 @@
+{
+  "sources": {
+    "brine": "https://coolprop.org/fluid_properties/Incompressibles.html (MNA, Melinder)",
+    "brine_data": "https://raw.githubusercontent.com/CoolProp/CoolProp/master/dev/incompressible_liquids/json/MNA.json",
+    "ice_thermodynamics": "https://iapws.org/documents/release (R10-06(2009)); iapws._iapws._Ice",
+    "liquidus": "https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch31/F25_Ch31_si.aspx Table 2A",
+    "salt_diffusion": "https://ehime-u.repo.nii.ac.jp/record/1293/files/AA12158096_2008_07-09.pdf Table 2 (estimated infinite-dilution value at 0 C)",
+    "ice_conductivity_context": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134708/"
+  },
+  "CoolProp_version": "7.2.0",
+  "pressure_Pa": 101325.0,
+  "NaCl_mass_fraction": 0.03,
+  "liquid": {
+    "0.0": {
+      "density_kg_m3": 1022.8428198409063,
+      "cp_J_kg_K": 4022.132296571543,
+      "conductivity_W_m_K": 0.5591775659664638,
+      "viscosity_Pa_s": 0.0018413859291820031
+    },
+    "20.0": {
+      "density_kg_m3": 1019.6054793086012,
+      "cp_J_kg_K": 4022.8654220807043,
+      "conductivity_W_m_K": 0.5955608887800519,
+      "viscosity_Pa_s": 0.001047328257790316
+    }
+  },
+  "ice": {
+    "0.0": {
+      "rho": 916.7218325273816,
+      "h": -333.3601552356792,
+      "cp": 2.0966953332244573
+    },
+    "-15.0": {
+      "rho": 918.8712280725941,
+      "h": -363.98262531039546,
+      "cp": 1.98642041252922
+    }
+  },
+  "latent_heat_J_kg": 333421.16918922035,
+  "conductivity_ice_reference_W_m_K": 2.2,
+  "salt_diffusion_reference_m2_s": 6.73e-10,
+  "alpha_liquid_m2_s": 1.3592035091265718e-07,
+  "Melinder_freezing_temperature_C": -1.8033341209356877,
+  "adopted_initial_freezing_temperature_C": -1.79,
+  "model": {
+    "CPL": 1.0,
+    "CPS": 1.0,
+    "Latent": 2.5,
+    "kL": 0.01,
+    "kS": 0.01,
+    "alpha": 0.01,
+    "DL": 0.001,
+    "DS": 1e-07,
+    "Le": 10.0,
+    "k0": 0.001,
+    "Ceq": 0.03,
+    "Tm": 6.0,
+    "mm": -13.333333333333334,
+    "MC": 0.4,
+    "JFM_DTREF": 1.0,
+    "JFM_DG": 0.0048,
+    "JFM_EPS": 1.0,
+    "dx_m": 0.001953125,
+    "dt_s": 3.814697265625e-05,
+    "temperature_scale_K": 1.0,
+    "physical_radius_m": 0.05,
+    "n": 1500,
+    "steps_requested": 2000000
+  },
+  "assumptions": [
+    "2D circle R=500 cells=5cm in full1500x1500=15x15cm; compute right half750x1500=7.5x15cm with imposed x=0 mirror symmetry.",
+    "Constant coefficients evaluated at 0 C; not temperature/concentration-dependent property updates.",
+    "DL uses a published infinite-dilution estimate at 0 C, not an exact 3 wt% measurement.",
+    "Ice conductivity 2.2 W/m/K is a rounded near-melting reference choice, not a fitted full-temperature function.",
+    "Linear dilute liquidus T=-59.6667*c C matches 3 wt% point; not valid over the full concentrated phase diagram.",
+    "Densities enter volumetric heat capacities/latent heat; no phase-change volume expansion or shrinkage. Original thermal/solutal Boussinesq buoyancy retained.",
+    "JFM DG=1.2 alpha and eps=2dx are inherited model choices, not measured interface mobility/width.",
+    "The solute model uses k = 0.001, DS/DL = 0.0001 and partition-weighted mobility. DL is unchanged. No relaxation-time floor or concentration clipping is applied."
+  ],
+  "cases": {
+    "melting": {
+      "ice_initial_C": 5.6,
+      "liquid_initial_C": 5.6,
+      "wall_temperature_C": 9.0
+    },
+    "freezing": {
+      "ice_initial_C": -10.0,
+      "liquid_initial_C": 20.0,
+      "wall_temperature_C": -10.0
+    }
+  },
+  "boundaries": "Half-domain x=0 mirror; T top20 C, right/bottom adiabatic; H/G all no normal flux; F right/bottom/top stationary no-slip.",
+  "solid_salt_diffusion_m2_s": 6.73e-14,
+  "revision": {
+    "initial_and_boundary_conditions": "The initial radius is 100 grid cells and the initial temperature is -10 C. The top wall is at room temperature and the remaining three walls are adiabatic. All four walls have zero normal solute flux.",
+    "room_temperature_assumed_C": 20.0,
+    "retained_partition_coefficient": 0.001,
+    "retained_DS_DL": 0.0001,
+    "initial_solid_concentration_note": "Retained U0=0: Csolid=k*Ceq=3e-5 kg/kg (0.003 wt%), not strictly pure ice.",
+    "JFM_DTREF_note": "Retained 15 K model driving normalization; only case initial temperature changes to -10 C.",
+    "flow_request": "Enable flow and thermal/solutal buoyancy; previous geometry, temperatures and concentration boundaries retained.",
+    "H_correction_reason": "Necessary conservative total-C mapping when enabling flow; preserves failed velocity-equilibrium-only parent.",
+    "H_repair": "H-only total-salt variable, entropic collision, stationary balance, conservative anti-trapping; F/G/T frozen, four clocks 1",
+    "DS_DL_physical": 0.0001,
+    "H_physical_diffusion_mapping": "DS/DL are actual pure-phase total-salt diffusion coefficients; B=k DS fs+DL fl, D=B/q."
+  },
+  "flow": {
+    "enabled": true,
+    "nu_m2_s": 1.8002628492503018e-06,
+    "nu_lattice": 0.18002628492503017,
+    "g_m_s2": -9.81,
+    "g_lattice": -0.09809999999999999,
+    "betaT_per_K": 7.214360717827736e-05,
+    "betaC_per_mass_fraction": 0.7462386360158325,
+    "coefficient_source": "Central derivatives of CoolProp 7.2.0 MNA density at 0 C, 3 wt%, 101325 Pa; dT=0.01 K, dc=0.0001 kg/kg",
+    "density_source_url": "https://coolprop.org/fluid_properties/Incompressibles.html",
+    "reference_T_C": 0.0,
+    "reference_C_mass_fraction": 0.03,
+    "force_formula": "BFy=ay*(-betaT*Tscale*(Temp-Tm)+betaC*(Ctotal-Ceq))*fl^3; BFx=0",
+    "force_convention_source": "Same temperature/total-C convention and fl^3 factor as supplied salt3phase_C.py",
+    "boundary": "x=0 halfway mirror with retained partial-bounceback link mixing; x=max,y=0,y=max original stationary half-way bounce-back",
+    "G_phase_advection": false,
+    "H_equilibrium": "FP32 conservative entropic total salt; inherited physical mobility unchanged",
+    "order": "All clocks 1; unchanged explicit F -> G -> T -> H schedule",
+    "no_force_scaling_or_velocity_clipping": true,
+    "H_advection_source": "Transport C/Ceq directly; no legacy U phase/advection source is injected into H",
+    "H_antitrap": "Native G Jat unchanged; H transfers (1-k)*Jat through conservative outgoing/rest-population increments; budget limiter recorded",
+    "pressure_model": {
+      "rho0_lattice": 1.0,
+      "pressure_gauge_initial": 0.0,
+      "velocity_uses_fixed_inertial_density": true,
+      "pressure_Pa_scale": 10.228428198409064,
+      "equilibrium_zeroth_moment": "rho0 independent of pressure",
+      "pressure_recovery": "3/5*(sum_i>0(f_i-w_i*rho0)-2*rho0*u^2/3)",
+      "relaxation_rates": [
+        1,
+        1,
+        1,
+        0,
+        1.2,
+        0,
+        1.2,
+        0.9614655613936529,
+        0.9614655613936529
+      ],
+      "changed_F_nonhydrodynamic_rates": {
+        "energy": [
+          1.19,
+          1.0
+        ],
+        "epsilon": [
+          1.4,
+          1.0
+        ]
+      }
+    }
+  },
+  "collision_models": {
+    "F": "Inherited Guo constant-density pressure MRT, viscous tau derived from dt0.001s",
+    "G": "JFM isotropic entropy",
+    "T": "FP32 fixed-background storage/positive entropy",
+    "H": "FP32 total-salt S-capacity entropy with anti-trapping"
+  },
+  "lattice_scaling_revision": "Lattice units were rescaled for a physical time step of 0.001 s. Material properties, grid, update ratios, operators, FP32 precision and output intervals were retained. The flow relaxation time follows from the viscosity.",
+  "geometry": {
+    "full_grid": [
+      1500,
+      1500
+    ],
+    "computed_grid": [
+      750,
+      1500
+    ],
+    "dx_m": 0.0001,
+    "full_box_m": [
+      0.15,
+      0.15
+    ],
+    "half_box_m": [
+      0.075,
+      0.15
+    ],
+    "radius_cells": 500,
+    "radius_m": 0.05,
+    "half_circle_center_local_m": [
+      0,
+      0.075
+    ],
+    "right_half_global_x_m": [
+      0.075,
+      0.15
+    ],
+    "symmetry_plane_local_x_m": 0.0,
+    "symmetry": "ux odd; uy,p,T,C,psi even; Jat_x odd, Jat_y even"
+  },
+  "time_mapping": {
+    "previous_dt_s": 0.0009257907351477761,
+    "new_dt_s": 0.001,
+    "factor": 1.0801577095501809,
+    "diffusivity_lattice_factor": 1.0801577095501809,
+    "gravity_lattice_factor": 1.166740677500693,
+    "pressure_Pa_scale_factor": 0.8570884852854598,
+    "target_F_tau": 1.0400788547750905,
+    "all_clocks": 1,
+    "physical_material_parameters_changed": false,
+    "physical_duration_for_2M_s": 2000.0,
+    "steps_for_original_740s_duration": 740633,
+    "parameter_adjustment_only": true
+  },
+  "validation_only": {
+    "kind": "dd_melting",
+    "nx": 512,
+    "ny": 8,
+    "dimension": 1,
+    "units": "dimensionless AFiD standard",
+    "source_sha256": "8f51e9f4930f28f647c69bfd39036bb4967d64092edde89550f6ff320e700756",
+    "clocks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "salinity": true,
+    "S": 2.5,
+    "A": 1.0,
+    "Dpe": 0.48,
+    "Tm": 6.0,
+    "PeT": 1000.0,
+    "PeS": 10000.0,
+    "Lambda": 0.4,
+    "initial_interface": 0.5,
+    "requested_duration_s": 360.0,
+    "actual_duration_s": 360.0,
+    "steps": 9437184,
+    "left_fixed": 1,
+    "right_fixed": 0,
+    "wall_temperature_C": 9.0,
+    "far_field_temperature_C": 1.0,
+    "length_m": 1.0,
+    "dt": 3.814697265625e-05,
+    "dx": 0.001953125,
+    "transverse_boundary": "periodic",
+    "flow": "prescribed zero; F not advanced",
+    "delta": 1e-06,
+    "epsilon": 0.001953125,
+    "initial_analytic_time_s": 1.0,
+    "disc_lambda": 1.2012383972585479,
+    "julia_lambda": 0.6286492737301256,
+    "growth_initialization": "documented solvability equation (self-consistent)",
+    "F": "prescribed u=0; F not advanced",
+    "precision": "pure FP64",
+    "model": "current G entropy + current T entropy + current S-capacity H entropy",
+    "H_active": true,
+    "H_k": 0.001,
+    "H_DS_over_DL": 0.0001,
+    "H_antitrapping_active": true,
+    "H_difference_from_AF": "Current q=fl+k*fs and finite DS plus original antitrapping; AFiD solid-salt-free reference uses fl+delta and no identical antitrapping operator",
+    "LB": "archive/N512",
+    "AFiD": "archive/AFiD_PF512",
+    "old_LB": "archive/N512",
+    "source_hashes": {
+      "baseline_solver.py": "8f51e9f4930f28f647c69bfd39036bb4967d64092edde89550f6ff320e700756",
+      "g_entropy.py": "9c774ca80e6cb1018c522deb7b9513b36d8462c89581e78d66412c254634a126",
+      "g_liquidus.py": "a4e1363f7c9df2014f3aacbda0f0c424f41dbc06d19bd855bb40f09ca58dfc6e",
+      "afid_h.py": "2b01aef535fc32b3e376443fead339e6ef15d83572d0535e108a5d52050aeefe",
+      "h_off_interface.py": "498ba551650ec6951283434a4eddeca0ef15a909a280f93dd0d34ce460b638b3",
+      "thermal_entropy.py": "bffa8f861e669d47499359a8c08c1e2865ab023f899eef8c8e59f5ec55fe195a",
+      "validated_kernels.inc": "44083669ea0d6bed4146e1581ebf9b14d47574791b927e2e4ecdf59f6510c5bf",
+      "entropy_t_init.inc": "061273245c2bd52acfd04b2a540c95c9f80ea88c6c91a2a127ab3e885605b073"
+    },
+    "preflight_steps": 4096
+  }
+}

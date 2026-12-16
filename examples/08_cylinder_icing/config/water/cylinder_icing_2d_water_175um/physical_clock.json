@@ -1,0 +1,22 @@
+{
+  "dt_seconds": 0.001,
+  "diameter_m": 0.035,
+  "dx_m": 0.000175,
+  "dy_m": 0.000175,
+  "domain_d": [
+    4,
+    4
+  ],
+  "center_fraction": [
+    0.3,
+    0.5
+  ],
+  "epsilon_m": 0.00013671875,
+  "assumed_nu_m2_s": 1.6E-06,
+  "velocity_source": "Development viscosity and prescribed Re; saline experiment inflow unverified",
+  "time_origin": "Prescribed initial ice shell h/D=0.1",
+  "target_minutes": 74,
+  "contour_interval_seconds": 0.25,
+  "full_field_interval_seconds": 10,
+  "checkpoint_interval_seconds": 30
+}

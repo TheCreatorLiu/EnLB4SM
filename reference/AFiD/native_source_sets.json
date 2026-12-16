@@ -1,0 +1,22 @@
+{
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le1/afid/EXPECTED_SOURCE_HASHES.json": "version_01",
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le10/afid/EXPECTED_SOURCE_HASHES.json": "version_01",
+  "ddc_melting_Le1_10_100_N1024_pair_20261124/Le100/afid/EXPECTED_SOURCE_HASHES.json": "version_01",
+  "paper_ready_archive_20261029/supplementary/AFiD_Le1000_1024/input/EXPECTED_SOURCE_HASHES.json": "version_01",
+  "afid_ddc_solidification_T080_Tm120_Le10_20261129/Le10/afid/EXPECTED_SOURCE_HASHES.json": "version_02",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le1/afid/EXPECTED_SOURCE_HASHES.json": "version_02",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le100/afid/EXPECTED_SOURCE_HASHES.json": "version_02",
+  "afid_ddc_solidification_T080_Tm120_Le1_100_1000_20261130/Le1000/afid/EXPECTED_SOURCE_HASHES.json": "version_02",
+  "pure_liquid_ddc_threeLe_20261028/Le1/lbm/CASE.json": "version_03",
+  "pure_liquid_ddc_threeLe_20261028/Le1/native_input/CASE.json": "version_03",
+  "pure_liquid_ddc_threeLe_20261028/Le1/reference/CASE.json": "version_03",
+  "pure_liquid_ddc_threeLe_20261028/Le10/CASE.json": "version_03",
+  "pure_liquid_ddc_threeLe_20261028/Le100/CASE.json": "version_03",
+  "pure_liquid_ddc_Le1000_20261029/Le1000/lbm/CASE.json": "version_03",
+  "pure_liquid_ddc_Le1000_20261029/Le1000/native_input/CASE.json": "version_03",
+  "pure_liquid_ddc_Le1000_20261029/Le1000/reference/CASE.json": "version_03",
+  "latest_model_afid_revalidation_20261028/ddc/cases/DDC_Le10_N256/CASE.json": "version_03",
+  "latest_model_afid_revalidation_20261028/ddc/cases/DDC_Le100_N256/CASE.json": "version_03",
+  "latest_model_afid_revalidation_20261028/rbc/case/CASE.json": "version_04",
+  "AFiD_LBM_All_Comparisons_Archive_20261009/02_four_stage_flow/raw_extracted/AFiD_FourStage_Entropy_20261007/07_melting_N512_native_epsilon_20261008/native/Melting_N512/CASE.json": "version_04"
+}

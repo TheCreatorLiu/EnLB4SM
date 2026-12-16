@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite EnLB4SM and the accompanying manuscript when using this solver."
+title: "EnLB4SM: An entropic lattice Boltzmann solver for thermosolutal solidification and melting"
+type: software
+authors:
+  - name: "EnLB4SM contributors"
+license: MIT
+keywords:
+  - lattice Boltzmann method
+  - phase field
+  - solidification
+  - melting
+  - double diffusion

@@ -1,0 +1,51 @@
+{
+  "benchmark_only": true,
+  "units": "Nondimensional unit square/free-fall scaling; no dimensional ice/brine mapping",
+  "model": {
+    "CPL": 1.0,
+    "CPS": 1.0,
+    "Latent": 1.0,
+    "kL": 0.10485760000000001,
+    "kS": 0.10485760000000001,
+    "alpha": 0.10485760000000001,
+    "DL": 0.10485760000000001,
+    "DS": 1.0485760000000001e-05,
+    "Le": 1.0,
+    "k0": 0.001,
+    "Ceq": 0.03,
+    "Tm": 0.5,
+    "mm": -0.05,
+    "MC": 0.0015,
+    "JFM_DTREF": 0.1,
+    "JFM_DG": 0.012582912000000002,
+    "JFM_EPS": 2.048,
+    "dx_m": 0.0009765625,
+    "dt_s": 0.0001,
+    "temperature_scale_K": 1.0,
+    "n": 1024,
+    "steps_requested": 200000
+  },
+  "legacy_key_units": "dx_m, dt_s and temperature_scale_K are retained interface names for nondimensional benchmark units",
+  "cases": {
+    "melting": {
+      "ice_initial_C": 0.0,
+      "liquid_initial_C": 0.0,
+      "wall_temperature_C": 0.8
+    }
+  },
+  "flow": {
+    "nu_lattice": 0.10485760000000001,
+    "g_lattice": -1.024e-05,
+    "betaT_per_K": 1.0,
+    "betaC_per_mass_fraction": 16.666666666666668
+  },
+  "initialization": "Actual native matching freezing fields supplied by model/run_fields.py; legacy melting CLI only allocates storage.",
+  "actual_collisions": {
+    "F": "pressure MRT + unchanged volume penalty + matched liquid-extension buoyancy",
+    "G": "g_entropy.collide_g_liquidus",
+    "T": "thermal_entropy.collide",
+    "H": "jfm_h.hc_collide_local; q=fl+1e-6, constant carrier DL, AT off, R omitted"
+  },
+  "inactive_legacy_parameter_note": "DS and k0 are legacy interface inputs; active H has B=DL*(fl+delta), no independent solid diffusivity or Karma AT.",
+  "temperature_gauge": 2.0
+}
